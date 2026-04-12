@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>IntraCorp Portal - Login</title></head>
+<body>
+<h1>IntraCorp Portal</h1>
+<form method="POST">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <input type="hidden" name="next" value="{{ request.args.get('next', '') }}">
+    <button type="submit">Login</button>
+</form>
+<p><a href="/register">Register</a></p>
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<ul>{% for m in messages %}<li>{{ m }}</li>{% endfor %}</ul>
+{% endif %}
+{% endwith %}
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Messages - IntraCorp Portal</title></head>
+<body>
+<h1>Inbox</h1>
+<table>
+<tr><th>From</th><th>Subject</th><th>Date</th><th>Body</th></tr>
+{% for msg in messages %}
+<tr>
+    <td>{{ msg.sender.username }}</td>
+    <td>{{ msg.subject }}</td>
+    <td>{{ msg.created_at }}</td>
+    <td><pre>{{ msg.body }}</pre></td>
+</tr>
+{% endfor %}
+</table>
+<p><a href="/notes">Notes</a> | <a href="/logout">Logout</a></p>
+</body>
+</html>

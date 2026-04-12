@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title>Notes - IntraCorp Portal</title></head>
+<body>
+<h1>My Notes</h1>
+<ul>
+{% for note in notes %}
+    <li>
+        <a href="/notes/{{ note.id }}/render">{{ note.title }}</a>
+        <small>({{ note.created_at }})</small>
+    </li>
+{% endfor %}
+</ul>
+
+<h2>Shared Notes</h2>
+<ul>
+{% for note in shared %}
+    <li>
+        <a href="/notes/{{ note.id }}/render">{{ note.title }}</a>
+        <small>by {{ note.author.username }}</small>
+    </li>
+{% endfor %}
+</ul>
+
+<p><a href="/messages">Messages</a> | <a href="/admin/">Admin</a> | <a href="/logout">Logout</a></p>
+</body>
+</html>
